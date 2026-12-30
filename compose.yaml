@@ -1,0 +1,13 @@
+services:
+  evalforge:
+    build: .
+    ports: ["127.0.0.1:8003:8003"]
+    environment:
+      EVAL_DB: /app/local_data/evalforge.sqlite3
+      EVAL_TOKEN: ${EVAL_TOKEN:-}
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes: ["evaldata:/app/local_data"]
+volumes:
+  evaldata:
